@@ -1,4 +1,3 @@
-export * from './skeletonRenderer/index.js';
 export * from './bodySegmentation/index.js';
 export * from './poseDetection/index.js';
 export * from './BodyRecognition.js';

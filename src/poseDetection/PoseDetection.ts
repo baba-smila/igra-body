@@ -22,7 +22,6 @@ export class PoseDetection extends Renderer {
 
   poses: Pose[];
   detector: PoseDetector;
-  // renderer: SkeletonRenderer;
   declare options: PoseDetectionOptions;
   //#endregion
 
@@ -30,16 +29,7 @@ export class PoseDetection extends Renderer {
   async init() {
     super.init();
 
-    this.detector = await createDetector(
-      this.options.model,
-      this.getModelConfig(),
-    );
-    // this.renderer = new SkeletonRenderer(
-    //   model,
-    //   this.video,
-    //   this.options.rendererOptions,
-    // );
-    // this.canvas = this.renderer.canvas;
+    this.detector = await createDetector(this.options.model, this.getModelConfig());
 
     this.startInterval();
 
@@ -53,16 +43,12 @@ export class PoseDetection extends Renderer {
       case 'MoveNet':
         return {
           ...MoveNet,
-          modelUrl: useModelUrl
-            ? MoveNet.modelUrl?.[MoveNet.modelType]
-            : undefined,
+          modelUrl: useModelUrl ? MoveNet.modelUrl?.[MoveNet.modelType] : undefined,
         } as MoveNetModelConfig;
       case 'PoseNet':
         return {
           ...PoseNet,
-          modelUrl: useModelUrl
-            ? PoseNet.modelUrl?.[PoseNet.architecture]
-            : undefined,
+          modelUrl: useModelUrl ? PoseNet.modelUrl?.[PoseNet.architecture] : undefined,
         } as PosenetModelConfig;
       case 'BlazePose':
         return {
@@ -81,18 +67,7 @@ export class PoseDetection extends Renderer {
 
   //#region Update
   async render() {
-    // const { render } = this.options;
-
     this.poses = await this.detector.estimatePoses(this.video.element);
-
-    // if (render) await this.renderSkeleton();
   }
-  //#endregion
-
-  //#region Draw
-  // async renderSkeleton() {
-  //   this.renderer.render(this.poses);
-  //   this.canvas = this.renderer.canvas;
-  // }
   //#endregion
 }

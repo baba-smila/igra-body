@@ -1,4 +1,3 @@
-import { SkeletonDrawerOptions } from '../skeletonRenderer/SkeletonRenderer.options.js';
 import { d } from '@igrajs/core/defaults.js';
 import {
   PoseNetArchitecture,
@@ -25,7 +24,6 @@ export type PoseDetectionOptions = RendererOptions & {
   MoveNet?: PoseDetectionMoveNetModelConfig;
   PoseNet?: PoseDetectionPoseNetModelConfig;
   BlazePose?: PoseDetectionBlazePoseModelConfig;
-  rendererOptions?: SkeletonDrawerOptions;
 };
 
 export type PoseDetectionBlazePoseModelConfig = {
@@ -45,10 +43,7 @@ export type PoseDetectionBlazePoseModelConfig = {
 };
 
 export type PoseDetectionMoveNetModelConfig = {
-  modelType?:
-    | 'SinglePose.Lightning'
-    | 'MultiPose.Lightning'
-    | 'SinglePose.Thunder';
+  modelType?: 'SinglePose.Lightning' | 'MultiPose.Lightning' | 'SinglePose.Thunder';
   modelUrl?: {
     'SinglePose.Lightning': string | io.IOHandler;
     'MultiPose.Lightning': string | io.IOHandler;
@@ -85,12 +80,9 @@ export const PoseDetectionOptions: PoseDetectionOptions = {
   MoveNet: {
     modelType: 'MultiPose.Lightning',
     modelUrl: {
-      'SinglePose.Lightning':
-        'assets/model/movenet/singlepose-lightning/model.json',
-      'MultiPose.Lightning':
-        'assets/model/movenet/multipose-lightning/model.json',
-      'SinglePose.Thunder':
-        'assets/model/movenet/singlepose-thunder/model.json',
+      'SinglePose.Lightning': 'assets/model/movenet/singlepose-lightning/model.json',
+      'MultiPose.Lightning': 'assets/model/movenet/multipose-lightning/model.json',
+      'SinglePose.Thunder': 'assets/model/movenet/singlepose-thunder/model.json',
     },
     enableTracking: true,
     trackerType: TrackerType.Keypoint,
@@ -136,7 +128,6 @@ export const PoseDetectionOptions: PoseDetectionOptions = {
     scoreThreshold: 0.5,
     nmsRadius: 20,
   },
-  rendererOptions: d(SkeletonDrawerOptions),
 };
 
 export const PoseDetectionOptionsPaths: SketchPaths<PoseDetectionOptions> = {
@@ -146,11 +137,7 @@ export const PoseDetectionOptionsPaths: SketchPaths<PoseDetectionOptions> = {
     },
     MoveNet: {
       modelType: {
-        options: toObject([
-          'SinglePose.Lightning',
-          'SinglePose.Thunder',
-          'MultiPose.Lightning',
-        ]),
+        options: toObject(['SinglePose.Lightning', 'SinglePose.Thunder', 'MultiPose.Lightning']),
       },
       trackerType: {
         options: objectFromKeys(TrackerType),

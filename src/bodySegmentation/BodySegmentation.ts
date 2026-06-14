@@ -64,13 +64,8 @@ export class BodySegmentation extends Renderer {
 
   //#region Render Binary & Draw
   async createBinaryMask() {
-    const {
-      foreground,
-      background,
-      drawContour,
-      foregroundThreshold,
-      foregroundMaskValues,
-    } = this.options.style;
+    const { foreground, background, drawContour, foregroundThreshold, foregroundMaskValues } =
+      this.options.style;
 
     this.mask = await toBinaryMask(
       this.segments,

@@ -2,12 +2,8 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "outDir": "dist",
-    "baseUrl": "src",
+    "baseUrl": "src"
   },
-  "include": [
-    "src/index.ts"
-  ],
-  "exclude": [
-    "dist"
-  ]
+  "include": ["src/index.ts"],
+  "exclude": ["dist"]
 }

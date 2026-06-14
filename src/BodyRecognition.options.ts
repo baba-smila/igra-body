@@ -1,7 +1,4 @@
-import {
-  PoseDetectionOptions,
-  PoseDetectionOptionsPaths,
-} from './poseDetection/index.js';
+import { PoseDetectionOptions, PoseDetectionOptionsPaths } from './poseDetection/index.js';
 import { BodySegmentationOptions } from './bodySegmentation/index.js';
 import { d } from '@igrajs/core/defaults.js';
 import { PluginOptions } from '@igrajs/core/internal/types/plugins/index.js';
@@ -38,24 +35,23 @@ export const BodyRecognitionOptions: BodyRecognitionOptions = {
   },
 };
 
-export const BodyRecognitionOptionsPaths: SketchPaths<BodyRecognitionOptions> =
-  {
-    breaking: ['*', '!pov*', '!segmentation.style*'],
-    bindings: {
-      resource: {
-        options: null,
-      },
-      backend: {
-        options: toObject(['webgl', 'webgpu', 'cpu']),
-      },
-      pov: {
-        strategy: {
-          options: toObject(['firstObserver', 'middleObserver', 'average']),
-        },
-      },
-      poseDetection: PoseDetectionOptionsPaths.bindings,
+export const BodyRecognitionOptionsPaths: SketchPaths<BodyRecognitionOptions> = {
+  breaking: ['*', '!pov*', '!segmentation.style*'],
+  bindings: {
+    resource: {
+      options: null,
     },
-  };
+    backend: {
+      options: toObject(['webgl', 'webgpu', 'cpu']),
+    },
+    pov: {
+      strategy: {
+        options: toObject(['firstObserver', 'middleObserver', 'average']),
+      },
+    },
+    poseDetection: PoseDetectionOptionsPaths.bindings,
+  },
+};
 
 export * from './bodySegmentation/BodySegmentation.options.js';
 export * from './poseDetection/PoseDetection.options.js';

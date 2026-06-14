@@ -9,10 +9,7 @@ import { PluginAPI } from '@igrajs/core/internal/types/plugins/Plugin.js';
 import { VideoResourceInstance } from '@igrajs/core/resources/index.js';
 import { Vector } from '@igrajs/core/math/Vector.js';
 import { Disposable } from '@igrajs/core/types/Disposable.js';
-import {
-  BodyRecognitionOptions,
-  BodyRecognitionPOVOptions,
-} from './BodyRecognition.options.js';
+import { BodyRecognitionOptions, BodyRecognitionPOVOptions } from './BodyRecognition.options.js';
 import { _global } from '@igrajs/core/internal/state.js';
 
 // LOW: Split frontend and backend body recognition or improve frontend performance
@@ -65,16 +62,10 @@ export class BodyRecognition implements PluginAPI, Disposable {
     }
 
     if (segmentation.enable) {
-      this.segmentation = await new BodySegmentation(
-        this.video,
-        segmentation,
-      ).init();
+      this.segmentation = await new BodySegmentation(this.video, segmentation).init();
     }
     if (poseDetection?.enable) {
-      this.poseDetection = await new PoseDetection(
-        this.video,
-        poseDetection,
-      ).init();
+      this.poseDetection = await new PoseDetection(this.video, poseDetection).init();
     }
 
     return this;
@@ -97,15 +88,9 @@ export class BodyRecognition implements PluginAPI, Disposable {
         keypoints: pose.keypoints,
       } as any;
 
-      observer.nose = pose.keypoints.find(
-        (keypoint) => keypoint.name === 'nose',
-      );
-      const leftEye = pose.keypoints.find(
-        (keypoint) => keypoint.name === 'left_eye',
-      );
-      const rightEye = pose.keypoints.find(
-        (keypoint) => keypoint.name === 'right_eye',
-      );
+      observer.nose = pose.keypoints.find((keypoint) => keypoint.name === 'nose');
+      const leftEye = pose.keypoints.find((keypoint) => keypoint.name === 'left_eye');
+      const rightEye = pose.keypoints.find((keypoint) => keypoint.name === 'right_eye');
       observer.eyes = {
         left: leftEye,
         right: rightEye,
@@ -113,8 +98,7 @@ export class BodyRecognition implements PluginAPI, Disposable {
 
       if (leftEye && rightEye) {
         const eyeDistance = Math.sqrt(
-          Math.pow(leftEye.x - rightEye.x, 2) +
-            Math.pow(leftEye.y - rightEye.y, 2),
+          Math.pow(leftEye.x - rightEye.x, 2) + Math.pow(leftEye.y - rightEye.y, 2),
         );
 
         // Known average distance between human eyes in cm
@@ -124,8 +108,7 @@ export class BodyRecognition implements PluginAPI, Disposable {
         const focalLength = 4; // Example value, you need to calibrate this
 
         // Distance from camera in cm
-        const distanceFromCamera =
-          (avgEyeDistanceCm * focalLength) / eyeDistance;
+        const distanceFromCamera = (avgEyeDistanceCm * focalLength) / eyeDistance;
 
         observer.distance = distanceFromCamera * 100;
       }
@@ -144,8 +127,7 @@ export class BodyRecognition implements PluginAPI, Disposable {
     let position = 0;
     for (const observer of sortByPosition) {
       observer.ltrPosition = position++;
-      observer.middle =
-        observer.ltrPosition === Math.floor(observers.length / 2);
+      observer.middle = observer.ltrPosition === Math.floor(observers.length / 2);
       observer.first = observer.id === this._firstObserverId;
     }
 
@@ -162,8 +144,7 @@ export class BodyRecognition implements PluginAPI, Disposable {
   ) {
     if (!this._currentPov) this._currentPov = new Vector(width / 2, height / 2);
 
-    const { strategy, lerp, relativeToCenter, autoCenter } =
-      options ?? this.options.pov;
+    const { strategy, lerp, relativeToCenter, autoCenter } = options ?? this.options.pov;
     const video = this.video;
 
     this.validatePoseDetection();
@@ -204,13 +185,9 @@ export class BodyRecognition implements PluginAPI, Disposable {
     pov.y = Math.max(0, Math.min(pov.y, video.height));
 
     // Normalize the perspective
-    pov = new Vector(
-      (pov.x / video.width) * width,
-      (pov.y / video.height) * height,
-    );
+    pov = new Vector((pov.x / video.width) * width, (pov.y / video.height) * height);
 
-    if (relativeToCenter)
-      pov = new Vector(pov.x - width / 2, pov.y - height / 2);
+    if (relativeToCenter) pov = new Vector(pov.x - width / 2, pov.y - height / 2);
 
     pov.z = this.getDistance();
 
@@ -289,7 +266,6 @@ export class BodyRecognition implements PluginAPI, Disposable {
   //#endregion
 
   private validatePoseDetection() {
-    if (!this.poseDetection)
-      throw new Error('Pose detection must be enabled to use this');
+    if (!this.poseDetection) throw new Error('Pose detection must be enabled to use this');
   }
 }
