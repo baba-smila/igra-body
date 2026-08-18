@@ -7,7 +7,7 @@ import { Observer } from './BodyRecognition.types.js';
 import _ from 'lodash';
 import { PluginAPI } from '@igrajs/core/internal/types/plugins/Plugin.js';
 import { VideoResourceInstance } from '@igrajs/core/resources/index.js';
-import { Vector } from '@igrajs/core/math/Vector.js';
+import { Vector } from '@igrajs/core/math/index.js';
 import { Disposable } from '@igrajs/core/types/Disposable.js';
 import { BodyRecognitionOptions, BodyRecognitionPOVOptions } from './BodyRecognition.options.js';
 import { _global } from '@igrajs/core/internal/state.js';
