@@ -5,7 +5,7 @@ import {
   BodySegmenter,
 } from '@tensorflow-models/body-segmentation';
 import { defaults } from '@igrajs/core/defaults.js';
-import { RGBA } from '@igrajs/core/art/style/color/index.js';
+import { Color } from '@igrajs/core/art/style/color/index.js';
 import { BodySegmentationOptions } from './BodySegmentation.options.js';
 import '@tensorflow/tfjs-core';
 import '@tensorflow/tfjs-backend-webgl';
@@ -69,8 +69,8 @@ export class BodySegmentation extends Renderer {
 
     this.mask = await toBinaryMask(
       this.segments,
-      RGBA.resolve(foreground).object,
-      RGBA.resolve(background).object,
+      Color.resolve(foreground).object,
+      Color.resolve(background).object,
       drawContour,
       foregroundThreshold,
       foregroundMaskValues,
