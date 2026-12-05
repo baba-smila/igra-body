@@ -1,5 +1,9 @@
 import { PoseDetectionOptions, PoseDetectionOptionsPaths } from './poseDetection/index.js';
-import { BodySegmentationOptions } from './bodySegmentation/index.js';
+import { HandDetectionOptions, HandDetectionOptionsPaths } from './handDetection/index.js';
+import {
+  BodySegmentationOptions,
+  BodySegmentationOptionsPaths,
+} from './bodySegmentation/index.js';
 import { d } from '@igrajs/core/defaults.js';
 import { PluginOptions } from '@igrajs/core/internal/types/plugins/index.js';
 import { LerpEasing, LerpOptions } from '@igrajs/core/math/lerp.js';
@@ -10,6 +14,7 @@ export type BodyRecognitionOptions = PluginOptions & {
   backend?: 'webgl' | 'webgpu' | 'cpu';
   segmentation?: BodySegmentationOptions;
   poseDetection?: PoseDetectionOptions;
+  handDetection?: HandDetectionOptions;
   pov?: BodyRecognitionPOVOptions;
 };
 
@@ -18,6 +23,10 @@ export type BodyRecognitionPOVOptions = {
   lerp?: LerpOptions; // Lerp value for smoothing
   relativeToCenter?: boolean; // Relative to center of the canvas
   autoCenter?: boolean; // Back to center when no observers
+  calibration?: {
+    focalLengthPx?: number;
+    averageEyeDistanceCm?: number;
+  };
 };
 
 export const BodyRecognitionOptions: BodyRecognitionOptions = {
@@ -26,6 +35,7 @@ export const BodyRecognitionOptions: BodyRecognitionOptions = {
   backend: 'webgl',
   segmentation: d(BodySegmentationOptions),
   poseDetection: d(PoseDetectionOptions),
+  handDetection: d(HandDetectionOptions),
   pov: {
     strategy: 'firstObserver',
     lerp: {
@@ -49,9 +59,12 @@ export const BodyRecognitionOptionsPaths: SketchPaths<BodyRecognitionOptions> = 
         options: toObject(['firstObserver', 'middleObserver', 'average']),
       },
     },
+    segmentation: BodySegmentationOptionsPaths.bindings,
     poseDetection: PoseDetectionOptionsPaths.bindings,
+    handDetection: HandDetectionOptionsPaths.bindings,
   },
 };
 
 export * from './bodySegmentation/BodySegmentation.options.js';
 export * from './poseDetection/PoseDetection.options.js';
+export * from './handDetection/HandDetection.options.js';

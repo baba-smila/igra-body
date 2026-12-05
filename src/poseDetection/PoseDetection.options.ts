@@ -1,15 +1,14 @@
 import { d } from '@igrajs/core/defaults.js';
-import {
+import type {
   PoseNetArchitecture,
   PoseNetOutputStride,
   MobileNetMultiplier,
 } from '@tensorflow-models/pose-detection/dist/posenet/types.js';
-import { io } from '@tensorflow/tfjs';
-import { TrackerConfig } from '@tensorflow-models/pose-detection/dist/calculators/interfaces/config_interfaces.js';
+import type { io } from '@tensorflow/tfjs';
+import type { TrackerConfig } from '@tensorflow-models/pose-detection/dist/calculators/interfaces/config_interfaces.js';
 import { SketchPaths } from '@igrajs/core/types/sketch/SketchPaths.js';
-import { objectFromKeys } from '@igrajs/core/object.js';
 import { RendererOptions } from '@igrajs/core/types/class/Renderer.js';
-import {
+import type {
   InputResolution,
   QuantBytes,
   SupportedModels,
@@ -19,6 +18,18 @@ import { toObject } from '@igrajs/core/array.js';
 
 //#region Defaults
 export type PoseDetectionOptions = RendererOptions & {
+  engine?: 'mediapipe-tasks' | 'tensorflow';
+  mediapipeTasks?: {
+    modelType?: 'lite' | 'full' | 'heavy';
+    modelAssetPath?: string;
+    wasmPath?: string;
+    delegate?: 'CPU' | 'GPU';
+    numPoses?: number;
+    minPoseDetectionConfidence?: number;
+    minPosePresenceConfidence?: number;
+    minTrackingConfidence?: number;
+    outputSegmentationMasks?: boolean;
+  };
   model?: SupportedModels;
   useModelUrl?: boolean;
   MoveNet?: PoseDetectionMoveNetModelConfig;
@@ -29,6 +40,7 @@ export type PoseDetectionOptions = RendererOptions & {
 export type PoseDetectionBlazePoseModelConfig = {
   modelType?: 'full' | 'heavy' | 'lite';
   runtime?: 'tfjs' | 'mediapipe';
+  solutionPath?: string;
   detectorModelUrl?: string | io.IOHandler;
   landmarkModelUrl?: {
     full: string | io.IOHandler;
@@ -76,7 +88,17 @@ export type PoseDetectionPoseNetModelConfig = {
 export const PoseDetectionOptions: PoseDetectionOptions = {
   ...RendererOptions,
   fps: 24,
-  model: SupportedModels.MoveNet,
+  engine: 'mediapipe-tasks',
+  mediapipeTasks: {
+    modelType: 'heavy',
+    delegate: 'GPU',
+    numPoses: 4,
+    minPoseDetectionConfidence: 0.5,
+    minPosePresenceConfidence: 0.5,
+    minTrackingConfidence: 0.5,
+    outputSegmentationMasks: false,
+  },
+  model: 'MoveNet' as SupportedModels,
   MoveNet: {
     modelType: 'MultiPose.Lightning',
     modelUrl: {
@@ -85,7 +107,7 @@ export const PoseDetectionOptions: PoseDetectionOptions = {
       'SinglePose.Thunder': 'assets/model/movenet/singlepose-thunder/model.json',
     },
     enableTracking: true,
-    trackerType: TrackerType.Keypoint,
+    trackerType: 'keypoint' as TrackerType,
     minPoseScore: 0.5,
     // multiPoseMaxDimension: 512,
     // trackerConfig: {
@@ -132,15 +154,26 @@ export const PoseDetectionOptions: PoseDetectionOptions = {
 
 export const PoseDetectionOptionsPaths: SketchPaths<PoseDetectionOptions> = {
   bindings: {
+    engine: {
+      options: toObject(['mediapipe-tasks', 'tensorflow']),
+    },
+    mediapipeTasks: {
+      modelType: {
+        options: toObject(['lite', 'full', 'heavy']),
+      },
+      delegate: {
+        options: toObject(['GPU', 'CPU']),
+      },
+    },
     model: {
-      options: objectFromKeys(SupportedModels),
+      options: toObject(['MoveNet', 'BlazePose', 'PoseNet']),
     },
     MoveNet: {
       modelType: {
         options: toObject(['SinglePose.Lightning', 'SinglePose.Thunder', 'MultiPose.Lightning']),
       },
       trackerType: {
-        options: objectFromKeys(TrackerType),
+        options: toObject(['boundingBox', 'keypoint']),
       },
     },
     PoseNet: {
