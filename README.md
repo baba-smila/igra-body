@@ -111,8 +111,8 @@ Pose and segmentation engines are configured independently and can run side by s
 
 ## Canvas demo
 
-From the repository root, run `pnpm --filter @igrajs/sketches dev body`.
-The [Presence sketch](../sketches/src/sketches/body/body.ts) extracts the camera
+In the private sketches repository, run `pnpm --filter @igrajs/sketches dev body`.
+The Presence sketch extracts the camera
 foreground using `segmentation.mask`, with feathered contours, aurora textures,
 motion echoes, hand-driven ribbons, and POV-responsive lighting. All artwork
 is canvas-rendered; IGRA generates the controls from settings and bindings.
@@ -138,4 +138,4 @@ node --import tsx --test tests/BodyRecognition.test.ts tests/HandDetection.test.
 
 - [AGENTS.md](AGENTS.md) — full architecture deep-dive
 - [IMPROVEMENTS.md](IMPROVEMENTS.md) — known bugs and improvement plan
-- Core framework: [../core/README.md](../core/README.md)
+- Core framework: [@igrajs/core](https://github.com/baba-smila/igra-core)

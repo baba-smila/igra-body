@@ -2,7 +2,7 @@
 
 Body-recognition plugin for IGRAjs: real-time pose detection and body segmentation on a video feed, distilled into a sketch-friendly `Observer` model with POV (point-of-view) and distance tracking.
 
-**Package facts:** `@igrajs/body` · ESM · main `dist/body/src/index.js` · build = SWC (no typecheck), watch = `tsc -w` · MediaPipe Tasks Vision is the default inference runtime; TensorFlow.js model wrappers and legacy MediaPipe Solutions remain optional providers.
+**Package facts:** `@igrajs/body` · ESM · main `dist/index.js` · build = SWC (no typecheck), watch = `tsc -w` · MediaPipe Tasks Vision is the default inference runtime; TensorFlow.js model wrappers and legacy MediaPipe Solutions remain optional providers.
 
 ## The split — mirrors the audio plugin's shape
 
