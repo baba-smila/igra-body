@@ -1,6 +1,6 @@
 {
   "name": "@igrajs/body",
-  "version": "1.3.7",
+  "version": "1.0.0-alpha.0",
   "type": "module",
   "description": "Igra is a creative coding framework designed for building interactive visuals and generative art with ease.",
   "license": "MIT",
@@ -46,7 +46,7 @@
     "reinstall": "pnpm run rm_modules && pnpm i"
   },
   "dependencies": {
-    "@igrajs/core": "^1.3.7",
+    "@igrajs/core": "^1.0.0-alpha.0",
     "@mediapipe/pose": "^0.5.1675469404",
     "@mediapipe/selfie_segmentation": "^0.1.1675465747",
     "@mediapipe/tasks-vision": "1.3.0",

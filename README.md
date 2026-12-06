@@ -5,10 +5,10 @@ Body-recognition plugin for **IGRAjs**. Turns a webcam (or video) feed into sket
 ## Install
 
 ```bash
-pnpm add @igrajs/body
+pnpm add @igrajs/body@next
 ```
 
-Requires `@igrajs/core` (peer workspace package). The default model files load from Hugging Face and the pinned MediaPipe WASM files load from jsDelivr. Set each module's `mediapipeTasks.modelAssetPath` and `wasmPath` to use self-hosted assets.
+Requires a compatible `@igrajs/core` release. The default model files load from Hugging Face and the pinned MediaPipe WASM files load from jsDelivr. Set each module's `mediapipeTasks.modelAssetPath` and `wasmPath` to use self-hosted assets.
 
 ## Usage in a sketch
 
