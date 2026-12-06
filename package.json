@@ -30,8 +30,12 @@
     "#*.js": "./src/*.ts",
     "#*": "./src/*.ts"
   },
-  "main": "dist/index.js",
+  "main": "dist/src/index.js",
   "types": "src/index.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "build": "swc ./src -d ./dist",
     "rebuild": "pnpm run clean && pnpm run build",
